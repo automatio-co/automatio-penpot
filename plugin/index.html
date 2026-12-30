@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Automatio</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <form id="key-view" hidden>
+      <h1>Add your API key</h1>
+      <ol>
+        <li>Sign up at <a href="https://automatio.ai" target="_blank" rel="noreferrer">automatio.ai</a>. It is free and starts with 1,000 credits, with no card.</li>
+        <li>Open <a href="https://automatio.ai/integrations?tab=api-keys" target="_blank" rel="noreferrer">Integrations, API Keys</a> and press Generate Key. Tick Agent runs and Data tools.</li>
+      </ol>
+      <label for="key">API key</label>
+      <input id="key" type="text" class="secret" autocomplete="off" spellcheck="false" required />
+      <button class="main">Save key</button>
+    </form>
+
+    <main id="work-view" hidden>
+      <nav role="tablist" aria-label="What to do">
+        <button role="tab" id="tab-texts" aria-controls="texts">Texts</button>
+        <button role="tab" id="tab-ask" aria-controls="ask">Ask</button>
+        <button role="tab" id="tab-page" aria-controls="page">Web page</button>
+      </nav>
+
+      <section id="texts" role="tabpanel" aria-labelledby="tab-texts">
+        <form id="texts-form">
+          <label for="instruction">What should change in <span id="selected">the selected texts</span>?</label>
+          <textarea id="instruction" rows="3" placeholder="Translate into German" required></textarea>
+          <button class="main">Write new texts</button>
+        </form>
+        <form id="new-texts" hidden>
+          <ul id="new-texts-list"></ul>
+          <button class="main">Put into the design</button>
+        </form>
+      </section>
+
+      <section id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+        <form id="ask-form">
+          <label for="question">What do you need?</label>
+          <textarea id="question" rows="3" placeholder="Three short reviews of a standing desk, one per line" required></textarea>
+          <button class="main">Ask</button>
+        </form>
+        <form id="answer-form" hidden>
+          <label for="answer">Answer</label>
+          <textarea id="answer" rows="12" required></textarea>
+          <button class="main">Add to the design</button>
+        </form>
+      </section>
+
+      <section id="page" role="tabpanel" aria-labelledby="tab-page" hidden>
+        <form id="page-form">
+          <label for="address">Web address</label>
+          <input id="address" type="text" inputmode="url" placeholder="example.com" autocomplete="off" required />
+          <label class="check"><input id="whole-page" type="checkbox" /> The whole page, not only the top</label>
+          <button class="main">Add a picture of the page</button>
+        </form>
+      </section>
+
+      <p id="message" role="status"></p>
+      <footer><button type="button" id="change-key" class="link">Change API key</button></footer>
+    </main>
+  </body>
+</html>

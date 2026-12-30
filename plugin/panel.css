@@ -1,0 +1,165 @@
+:root {
+  --page: #fff;
+  --field: #eef0f2;
+  --line: #d0d3d6;
+  --words: #18181a;
+  --quiet: #495e74;
+  --strong: #6911d4;
+  --on-strong: #fff;
+  --bad: #c80857;
+}
+
+:root[data-theme='dark'] {
+  --page: #18181a;
+  --field: #212426;
+  --line: #2e3434;
+  --words: #fff;
+  --quiet: #8f9da3;
+  --strong: #7efff5;
+  --on-strong: #18181a;
+  --bad: #ff7096;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 2px;
+  background: var(--page);
+  color: var(--words);
+  font: 13px/1.45 'Work Sans', system-ui, sans-serif;
+}
+
+form,
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+main {
+  gap: 16px;
+}
+
+form + form {
+  margin-top: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+}
+
+ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--quiet);
+}
+
+a,
+.link {
+  color: var(--strong);
+}
+
+nav {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--field);
+}
+
+nav button {
+  flex: 1;
+  background: none;
+  color: var(--quiet);
+}
+
+nav button[aria-selected='true'] {
+  background: var(--page);
+  color: var(--strong);
+}
+
+button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.main {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+
+.main:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.link {
+  padding: 0;
+  background: none;
+  font-weight: 400;
+}
+
+input[type='text'],
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--words);
+  font: inherit;
+  resize: vertical;
+}
+
+.secret {
+  -webkit-text-security: disc;
+}
+
+:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 1px;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--quiet);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#message {
+  margin: 0;
+  color: var(--quiet);
+}
+
+#message.bad,
+#key-error {
+  color: var(--bad);
+}

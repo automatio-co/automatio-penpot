@@ -1,0 +1,15 @@
+{
+  "name": "automatio-penpot",
+  "version": "1.0.0",
+  "description": "The Automatio plugin for Penpot.",
+  "author": "Automatio",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "test": "node --test test/automatio.test.js"
+  },
+  "devDependencies": { "@penpot/plugin-types": "^1.7.0", "@playwright/test": "^1.57.0", "@types/node": "^24.0.0", "typescript": "^5.9.3" }
+}

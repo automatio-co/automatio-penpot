@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run check && npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Start Penpot
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml | sed 's/PENPOT_TELEMETRY_ENABLED: "true"/PENPOT_TELEMETRY_ENABLED: "false"/' > "$RUNNER_TEMP/compose.yaml"
+          docker compose -p penpot -f "$RUNNER_TEMP/compose.yaml" up -d --quiet-pull
+          until curl -fs http://localhost:9001/readyz || docker compose -p penpot -f "$RUNNER_TEMP/compose.yaml" exec -T penpot-backend curl -fs http://localhost:6060/readyz; do sleep 3; done
+          docker compose -p penpot -f "$RUNNER_TEMP/compose.yaml" exec -T penpot-backend python3 manage.py create-profile -n Test -e test@example.com -p test-only-123 --skip-tutorial --skip-walkthrough
+        timeout-minutes: 8
+      - name: Work through the plugin in the real Penpot
+        run: node e2e/run.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: pictures/ }
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: plugin }
+      - id: pages
+        uses: actions/deploy-pages@v4
