@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { AutomatioError, call, pictureOf, readTexts, resultOf, startTask, textsGoal, toWebAddress } from '../plugin/automatio.js';
+import { AutomatioError, call, pictureOf, readTexts, resultOf, startTask, textOnly, textsGoal, toWebAddress } from '../plugin/automatio.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -45,6 +45,12 @@ test('too much text is refused before a call', async () => {
 test('the task is followed over a busy server until it is done', async () => {
   answerWith([200, { status: 'running' }], [503, {}], [200, { status: 'completed', result: ' done ' }]);
   assert.equal(await resultOf('key', 'a', 1), 'done');
+});
+
+test('a remark before the answer stays out of the text box', () => {
+  assert.equal(textOnly('I have the facts. Here is the text:\n\n=== TEXT ===\n\ndone\n'), 'done');
+  assert.equal(textOnly('A\n===\nB'), 'A\n===\nB');
+  assert.equal(textOnly('all\n\n=== TEXT ==='), 'all');
 });
 
 test('a task that ends without a result says so', async () => {

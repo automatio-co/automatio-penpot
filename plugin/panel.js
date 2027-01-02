@@ -1,4 +1,4 @@
-import { AutomatioError, call, pictureOf, questionGoal, readTexts, resultOf, startTask, taskUrl, textsGoal, toWebAddress } from './automatio.js';
+import { AutomatioError, call, pictureOf, questionGoal, readTexts, resultOf, startTask, taskUrl, textOnly, textsGoal, toWebAddress } from './automatio.js';
 
 /** @import { FromPanel, FromPenpot, Layer } from './messages' */
 /** A task that is still working, kept so that closing the panel does not lose it. @typedef {{ jobId: string, layers?: Layer[] }} Waiting */
@@ -75,7 +75,7 @@ async function finish(/** @type {Waiting} */ { jobId, layers }) {
   if (layers) {
     showNewTexts(layers, readTexts(result, layers.length));
   } else {
-    field('answer').value = result;
+    field('answer').value = textOnly(result);
     byId('answer-form').hidden = false;
   }
   localStorage.removeItem(WAITING);

@@ -124,8 +124,17 @@ export function readTexts(/** @type {string} */ result, /** @type {number} */ co
   return texts;
 }
 
+const RULE = 'Write a line that holds only === TEXT === directly before the answer. What stands above that line is not used.';
+/** An agent can begin with a remark about its work. The line separates that from the text. */
+const LINE = /^[ \t*`]*={3,}[ \t]*TEXT[ \t]*={3,}[ \t*`]*$/im;
+export function textOnly(/** @type {string} */ answer) {
+  const line = LINE.exec(/** @type {string} */ answer);
+  if (!line) return answer.trim();
+  return answer.slice(line.index + line[0].length).trim() || answer.slice(0, line.index).trim();
+}
+
 export const questionGoal = (/** @type {string} */ question) =>
-  `${question}\n\nThe answer goes into a text box of a design: write plain text without Markdown, and only the answer itself.`;
+  `${question}\n\nThe answer goes into a text box of a design: write plain text without Markdown, and only the answer itself. ${RULE}`;
 
 /** @returns {string | undefined} a full web address from what the user typed */
 export function toWebAddress(/** @type {string} */ typed) {

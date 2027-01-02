@@ -54,7 +54,7 @@ await page.route('https://automatio.ai/api/**', async (route) => {
   }
   await new Promise((resolve) => setTimeout(resolve, 1500));
   const isTexts = goals.at(-1)?.includes('JSON array');
-  return answer({ status: 'completed', result: isTexts ? GERMAN : REVIEWS });
+  return answer({ status: 'completed', result: isTexts ? GERMAN : `I have the facts. Here is the text:\n\n=== TEXT ===\n\n${REVIEWS}` });
 });
 
 /** @returns {Promise<any>} */
